@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistemi për Raportimin e Problemeve</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e5799 0%, #207cca 100%);
+            color: white;
+            padding: 2rem 0;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #1e5799;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #207cca;
+            box-shadow: 0 0 0 2px rgba(32, 124, 202, 0.2);
+        }
+
+        button {
+            background-color: #207cca;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1e5799;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-reported {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .status-in-progress {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .status-resolved {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .problem-item {
+            border-left: 4px solid #207cca;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background-color: #f9f9f9;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .problem-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .problem-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e5799;
+        }
+
+        .problem-date {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .problem-address {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-description {
+            margin-bottom: 1rem;
+            color: #444;
+        }
+
+        .problem-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .comment-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .comment {
+            background-color: #f1f5f9;
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: #1e5799;
+        }
+
+        .comment-time {
+            color: #666;
+        }
+
+        .comment-text {
+            color: #333;
+        }
+
+        .admin-controls {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            border: 1px solid #dee2e6;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-controls select {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #1e5799;
+            border-bottom-color: #1e5799;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .login-panel {
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .photo-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 0.5rem;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background-color: #28a745;
+        }
+
+        .notification.error {
+            background-color: #dc3545;
+        }
+
+        .notification.info {
+            background-color: #17a2b8;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-building"></i> Sistemi për Raportimin e Problemeve</h1>
+            <p>Raportoni dhe ndiqni problemet në ndërtesën apo lagjen tuaj</p>
+        </header>
+
+        <div class="tabs" id="tabs">
+            <div class="tab active" data-tab="report">Raporto Problem</div>
+            <div class="tab" data-tab="problems">Lista e Problemeve</div>
+            <div class="tab" data-tab="admin">Admin Panel</div>
+        </div>
+
+        <div class="tab-content active" id="report-tab">
+            <div class="card">
+                <h2><i class="fas fa-exclamation-circle"></i> Raporto një problem të ri</h2>
+                <form id="problemForm">
+                    <div class="form-group">
+                        <label for="problemType">Lloji i problemit *</label>
+                        <select id="problemType" required>
+                            <option value="">Zgjidhni llojin e problemit</option>
+                            <option value="ujë">Ujë - Ndryshime presioni ose ndërprerje</option>
+                            <option value="rrymë">Rrymë elektrike - Ndryshime tensioni ose ndërprerje</option>
+                            <option value="ashensor">Ashensor - Jashtë funksionit ose problem sigurie</option>
+                            <option value="ndriçim">Ndriçim publik - Nuk funksionon ose dëmtuar</option>
+                            <option value="rrugë">Rrugë - Vrima ose dëmtim të rrugës</option>
+                            <option value="mirëmbajtje">Mirëmbajtje - Hapësirë të përbashkët të pa mirëmbajtur</option>
+                            <option value="tjetër">Tjetër</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Adresa e saktë *</label>
+                        <input type="text" id="address" placeholder="P.sh: Rruga Dëshmorët, Ndërtesa 12, Shkalla 3, Apartamenti 15" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Përshkrim i qartë i problemit *</label>
+                        <textarea id="description" rows="4" placeholder="Përshkruani problemin në detaje..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="photo">Foto (opsionale)</label>
+                        <input type="file" id="photo" accept="image/*">
+                        <img id="photoPreview" class="photo-preview" alt="Parapamje foto">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporterName">Emri juaj *</label>
+                        <input type="text" id="reporterName" placeholder="Emri dhe mbiemri" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporterPhone">Telefoni (opsionale)</label>
+                        <input type="tel" id="reporterPhone" placeholder="Numri i telefonit">
+                    </div>
+
+                    <button type="submit" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Dërgo Raportin
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="tab-content" id="problems-tab">
+            <div class="card">
+                <h2><i class="fas fa-list"></i> Problemet e raportuara</h2>
+                
+                <div class="filter-controls">
+                    <select id="filterType">
+                        <option value="">Të gjitha llojet</option>
+                        <option value="ujë">Ujë</option>
+                        <option value="rrymë">Rrymë</option>
+                        <option value="ashensor">Ashensor</option>
+                        <option value="ndriçim">Ndriçim</option>
+                        <option value="rrugë">Rrugë</option>
+                        <option value="mirëmbajtje">Mirëmbajtje</option>
+                        <option value="tjetër">Tjetër</option>
+                    </select>
+                    
+                    <select id="filterStatus">
+                        <option value="">Të gjitha statuset</option>
+                        <option value="reported">Sapo raportuar</option>
+                        <option value="in-progress">Duke u trajtuar</option>
+                        <option value="resolved">Zgjidhur</option>
+                    </select>
+                    
+                    <button id="clearFilters" class="btn-small">
+                        <i class="fas fa-filter-circle-xmark"></i> Pastro Filtra
+                    </button>
+                </div>
+
+                <div id="problemsList">
+                    <!-- Problemet do të shfaqen këtu -->
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="admin-tab">
+            <div class="card">
+                <h2><i class="fas fa-user-shield"></i> Panel Administratori</h2>
+                
+                <div class="admin-controls">
+                    <div class="form-group">
+                        <label for="adminPassword">Fjalëkalimi i administratorit:</label>
+                        <input type="password" id="adminPassword" placeholder="Shkruani fjalëkalimin">
+                        <button id="loginAdmin" class="btn-small" style="margin-top: 10px;">
+                            <i class="fas fa-sign-in-alt"></i> Hyr si Administrator
+                        </button>
+                    </div>
+                </div>
+
+                <div id="adminPanel" style="display: none;">
+                    <h3>Menaxhimi i problemeve</h3>
+                    <div id="adminProblemsList">
+                        <!-- Problemet për administratorin do të shfaqen këtu -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Sistemi për Raportimin e Problemeve në Ndërtesa/Lagje &copy; 2023</p>
+            <p>Të gjitha të dhënat ruhen lokal në pajisjen tuaj</p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <script src="index.js"></script>
+    <script>
+        // Kodi JavaScript do të vendoset këtu
+        document.addEventListener('DOMContentLoaded', function() {
+            // Kodi do të shkruhet në vazhdim
+        });
+    </script>
+</body>
+</html>
